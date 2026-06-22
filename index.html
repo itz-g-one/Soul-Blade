@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOULBLADE: Chronicles of the Shattered Realm</title>
+  <meta name="description" content="An epic side-scrolling action RPG with sword combat, magic, boss fights, and adventure across the Shattered Realm." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="gameContainer">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- HUD Overlay -->
+    <div id="hud">
+      <div class="hud-left">
+        <div class="stat-group">
+          <div class="bar-wrap">
+            <span class="bar-icon">❤</span>
+            <div class="bar-outer hp"><div class="bar-inner" id="hpBar"></div></div>
+            <span class="bar-text" id="hpText">100/100</span>
+          </div>
+          <div class="bar-wrap">
+            <span class="bar-icon">✦</span>
+            <div class="bar-outer mp"><div class="bar-inner" id="mpBar"></div></div>
+            <span class="bar-text" id="mpText">80/80</span>
+          </div>
+          <div class="bar-wrap small">
+            <span class="bar-icon stm">▮</span>
+            <div class="bar-outer st"><div class="bar-inner" id="stBar"></div></div>
+          </div>
+        </div>
+        <div class="xp-wrap">
+          <div class="xp-outer"><div class="xp-inner" id="xpBar"></div></div>
+          <span class="xp-text" id="xpText">Lv.1</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div id="zoneBadge">ZONE 1 — CURSED FOREST</div>
+        <div id="scoreDisplay">SCORE: 0</div>
+      </div>
+
+      <div class="hud-right">
+        <div id="weaponSlots">
+          <div class="weapon-slot active" id="wslot0" data-key="1">
+            <div class="weapon-icon sword-icon"></div>
+            <span class="wkey">1</span>
+          </div>
+          <div class="weapon-slot" id="wslot1" data-key="2">
+            <div class="weapon-icon bow-icon"></div>
+            <span class="wkey">2</span>
+          </div>
+          <div class="weapon-slot" id="wslot2" data-key="3">
+            <div class="weapon-icon staff-icon"></div>
+            <span class="wkey">3</span>
+          </div>
+          <div class="weapon-slot" id="wslot3" data-key="4">
+            <div class="weapon-icon bomb-icon"></div>
+            <span class="wkey">4</span>
+          </div>
+        </div>
+        <div id="weaponName">Soulblade</div>
+      </div>
+    </div>
+
+    <!-- Combo Display -->
+    <div id="comboDisplay">
+      <div id="comboCount"></div>
+      <div id="comboLabel"></div>
+    </div>
+
+    <!-- Boss Health Bar -->
+    <div id="bossBar">
+      <div class="boss-name" id="bossName">☠ GRAVEMIND ☠</div>
+      <div class="boss-bar-outer"><div class="boss-bar-inner" id="bossHpBar"></div></div>
+    </div>
+
+    <!-- Floating Messages Container -->
+    <div id="floatMessages"></div>
+
+    <!-- Controls Hint -->
+    <div id="controlsHint">
+      <span>A/D</span> Move · <span>W/Space</span> Jump · <span>Z/J</span> Attack · <span>X/K</span> Special · <span>C/L</span> Block · <span>Shift</span> Dash · <span>1-4</span> Weapons
+    </div>
+
+    <!-- Screen Overlay (Menu / GameOver / Victory) -->
+    <div id="screenOverlay">
+      <div class="overlay-content" id="menuScreen">
+        <div class="title-glow"></div>
+        <h1 class="game-title">SOULBLADE</h1>
+        <div class="game-subtitle">Chronicles of the Shattered Realm</div>
+        <div class="menu-sword"></div>
+        <button class="btn-start" id="btnStart">⚔ BEGIN JOURNEY ⚔</button>
+        <div class="controls-grid">
+          <div><span>A / D</span> Move</div>
+          <div><span>W / Space</span> Jump</div>
+          <div><span>Z / J</span> Attack</div>
+          <div><span>X / K</span> Special</div>
+          <div><span>C / L</span> Block</div>
+          <div><span>Shift</span> Dash</div>
+          <div><span>1-4</span> Weapons</div>
+          <div><span>E</span> Interact</div>
+        </div>
+      </div>
+
+      <div class="overlay-content hidden" id="gameOverScreen">
+        <h1 class="gameover-title">GAME OVER</h1>
+        <div class="gameover-stats">
+          <div>Score: <span id="goScore">0</span></div>
+          <div>Level: <span id="goLevel">1</span></div>
+          <div>Zone: <span id="goZone">1</span></div>
+        </div>
+        <button class="btn-start" id="btnRetry">↻ TRY AGAIN</button>
+      </div>
+
+      <div class="overlay-content hidden" id="victoryScreen">
+        <h1 class="victory-title">⚔ VICTORY ⚔</h1>
+        <div class="victory-sub">The Shattered Realm is restored!</div>
+        <div class="gameover-stats">
+          <div>Final Score: <span id="vScore">0</span></div>
+          <div>Hero Level: <span id="vLevel">1</span></div>
+        </div>
+        <button class="btn-start" id="btnMenu">⟵ RETURN TO MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
